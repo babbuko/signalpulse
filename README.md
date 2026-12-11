@@ -1,8 +1,18 @@
 # signalpulse
 Plug-and-play anomaly detection and HITL triage engine in Google Colab for operational telemetry and custom CSVs.
+
 # SignalPulse — Standalone Anomaly & Drift Triage Engine
 
 **SignalPulse** is a standalone anomaly and drift triage engine built with Python, `pandas`, `NumPy`, and `scikit-learn` (`IsolationForest`). Following the **Data → Model → Decision → Action** workflow with **Human-in-the-Loop (HITL)** escalation thresholds, it evaluates numeric operational streams and returns structured triage actions.
+
+## Problem Statement
+Operational streams like cycle times, equipment vibration, and transit times show slow drift or sudden spikes that simple static limits miss before small issues turn into a bigger mess.
+
+## Proposed Solution
+Built a solo Python triage engine (`SignalPulseEngine`) that scores numeric telemetry and routes abnormal rows to Human-in-the-Loop (HITL) actions (`AUTO_CONTINUE`, `QUEUE_FOR_REVIEW`, `ESCALATE_AND_HOLD`) with cost-of-failure reasoning.
+
+## Why I Chose This Project
+Wanted a practical, standalone detector that plugs into different operational streams and connects Data → Model → Decision → Action to real cost and risk without flooding people with noise.
 
 ## Project Overview
 Operational teams across logistics, manufacturing, and transportation monitor numeric streams where slow drift or sudden spikes signal bottlenecks, wear, or delays. **SignalPulse** provides a reusable `SignalPulseEngine` class that scores numeric metrics, calculates percentage deviation from the baseline mean, assigns triage statuses (`NORMAL`, `DRIFT_WARNING`, `CRITICAL_ANOMALY`), and sets `hitl_required` flags for human review.
@@ -29,3 +39,7 @@ Operational teams across logistics, manufacturing, and transportation monitor nu
 - **Equipment (`vibration_mms`):** 4 HITL flags — `record_id` 28 flagged as `CRITICAL_ANOMALY` (`5.6`, risk `0.646`, `+121.0%`); rows 25–27 flagged as `DRIFT_WARNING`.
 - **Delivery (`transit_time_min`):** 4 HITL flags — `record_id` 10 (`46.5`, risk `0.688`) and 32 (`51.0`, risk `0.704`) flagged as `CRITICAL_ANOMALY`; rows 30 and 39 flagged as `DRIFT_WARNING`.
 
+## Screenshots
+![Sample Data Generation Output (Cell 1)](screenshots/Sample%20Data%20Generation%20Output%20(Cell%201).jpeg)
+![Code & Multi-Domain Triage Output (Cell 2)](screenshots/Code%20&%20Multi-Domain%20Triage%20Output%20(Cell%202).jpeg)
+![Custom Add-On Cell Run (Cell 3)](screenshots/Custom%20%20Add-On%20Cell%20Run%20(Cell%203).jpeg)
