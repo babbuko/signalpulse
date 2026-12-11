@@ -39,7 +39,3 @@ Operational teams across logistics, manufacturing, and transportation monitor nu
 - **Equipment (`vibration_mms`):** 4 HITL flags — `record_id` 28 flagged as `CRITICAL_ANOMALY` (`5.6`, risk `0.646`, `+121.0%`); rows 25–27 flagged as `DRIFT_WARNING`.
 - **Delivery (`transit_time_min`):** 4 HITL flags — `record_id` 10 (`46.5`, risk `0.688`) and 32 (`51.0`, risk `0.704`) flagged as `CRITICAL_ANOMALY`; rows 30 and 39 flagged as `DRIFT_WARNING`.
 
-## Screenshots
-![Sample Data Generation Output (Cell 1)](screenshots/Sample%20Data%20Generation%20Output%20(Cell%201).jpeg)
-![Code & Multi-Domain Triage Output (Cell 2)](screenshots/Code%20&%20Multi-Domain%20Triage%20Output%20(Cell%202).jpeg)
-![Custom Add-On Cell Run (Cell 3)](screenshots/Custom%20%20Add-On%20Cell%20Run%20(Cell%203).jpeg)
